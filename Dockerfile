@@ -26,6 +26,10 @@ ARG VITE_BLOCKS_PROJECT_KEY=D2d61e575239647a9820d1a44e398f52c
 ARG VITE_BLOCKS_OIDC_CLIENT_ID=b209714a-01f9-41d1-a0a3-df134084db86
 ARG VITE_BLOCKS_REDIRECT_URI=https://dzcvil-ehxqx.dev.slsblx.com/login/callback
 ARG VITE_BLOCKS_HOSTED_LOGIN=true
+# CNAME label of the API host Blocks OS creates for each custom domain of this environment
+# (`<label>.<cookie domain>`, e.g. dev-blocksapi.example.com). On a custom domain the app
+# calls that host instead of VITE_BLOCKS_API_URL, so login works on every domain.
+ARG VITE_BLOCKS_CUSTOM_DOMAIN_API_LABEL=dev-blocksapi
 # Free-form build-pipeline probe, passed by the release pipeline as an extra
 # --build-arg. Empty unless the pipeline supplies one.
 ARG VITE_BLOCKS_EXTRA_ARG
@@ -52,6 +56,7 @@ ENV VITE_BLOCKS_PROJECT_KEY=${VITE_BLOCKS_PROJECT_KEY}
 ENV VITE_BLOCKS_OIDC_CLIENT_ID=${VITE_BLOCKS_OIDC_CLIENT_ID}
 ENV VITE_BLOCKS_REDIRECT_URI=${VITE_BLOCKS_REDIRECT_URI}
 ENV VITE_BLOCKS_HOSTED_LOGIN=${VITE_BLOCKS_HOSTED_LOGIN}
+ENV VITE_BLOCKS_CUSTOM_DOMAIN_API_LABEL=${VITE_BLOCKS_CUSTOM_DOMAIN_API_LABEL}
 ENV VITE_BLOCKS_EXTRA_ARG=${VITE_BLOCKS_EXTRA_ARG}
 ENV VITE_GIT_SHA=${VITE_GIT_SHA}
 ENV VITE_GIT_BRANCH=${VITE_GIT_BRANCH}
