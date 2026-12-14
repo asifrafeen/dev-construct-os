@@ -7,6 +7,8 @@ interface ImportMetaEnv {
   readonly VITE_BLOCKS_REDIRECT_URI: string;
   readonly VITE_BLOCKS_EXTRA_ARG?: string;
   readonly VITE_BLOCKS_HOSTED_LOGIN?: string;
+  /** CNAME label of the API host Blocks OS creates for each custom domain. Default `blocksapi`. */
+  readonly VITE_BLOCKS_CUSTOM_DOMAIN_API_LABEL?: string;
   /** Comma-separated Blocks Localization modules the app loads. Default `common`. */
   readonly VITE_BLOCKS_I18N_MODULES?: string;
   /** `false` disables the live notification hub connection. */

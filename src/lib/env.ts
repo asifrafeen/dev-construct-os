@@ -12,15 +12,89 @@ const trimSlash = (s: string) => {
   return s.slice(0, end);
 };
 
+/** Second-level labels that sit under a country code as a public suffix ("co.uk", "com.bd"). */
+const SECOND_LEVEL_SUFFIXES = new Set(['ac', 'co', 'com', 'edu', 'go', 'gov', 'ne', 'net', 'or', 'org']);
+
+function isPublicSuffix(name: string): boolean {
+  const labels = name.split('.');
+  if (labels.length === 1) return true;
+  return labels.length === 2 && labels[1].length === 2 && SECOND_LEVEL_SUFFIXES.has(labels[0]);
+}
+
+/** localhost, a bare name or an IP address: a developer machine, never a deployed domain. */
+function isLocalHost(host: string): boolean {
+  return !host || !host.includes('.') || host.includes(':') || /^[\d.]+$/.test(host);
+}
+
+/**
+ * The cookie domain of a site host, the way Blocks OS works it out when it sets up a custom
+ * domain: the parent of the host ("asif.example.com" → "example.com"), unless the host is
+ * already registrable ("example.com", "example.co.uk"), in which case it is its own.
+ */
+export function cookieDomainOf(host: string): string {
+  const dot = host.indexOf('.');
+  if (dot < 0) return host;
+  const parent = host.slice(dot + 1);
+  return isPublicSuffix(parent) ? host : parent;
+}
+
+/**
+ * The Blocks API this page has to call. IAM keeps the session in a cookie on the API host,
+ * and the browser only stores it when the API is same-site with the page, so every domain
+ * the app is served from needs its own API host:
+ *
+ * - the domain the build was configured for (any host under the configured API's parent,
+ *   e.g. `*.dev.slsblx.com` for `https://blocksapi.dev.slsblx.com`) uses the configured URL;
+ * - a custom domain uses the host Blocks OS created for it when the domain was set up,
+ *   `<label>.<cookie domain>` (e.g. `https://dev-blocksapi.example.com` for
+ *   `asif.example.com`, where the label is the environment's CNAME label);
+ * - localhost and IP addresses keep the configured URL (local development).
+ */
+export function resolveApiUrl(configured: string, host: string, label: string): string {
+  if (!configured || !label || isLocalHost(host)) return configured;
+  let apiSite: string;
+  try {
+    apiSite = cookieDomainOf(new URL(configured).hostname.toLowerCase());
+  } catch {
+    return configured;
+  }
+  if (host === apiSite || host.endsWith(`.${apiSite}`)) return configured;
+  return `https://${label}.${cookieDomainOf(host)}`;
+}
+
+/**
+ * The hosted-login callback for this page: the configured one on its own host, otherwise the
+ * same path on this origin. Each origin's callback must be registered on the OIDC client.
+ */
+export function resolveRedirectUri(configured: string, origin: string, host: string): string {
+  if (!configured || !origin || isLocalHost(host)) return configured;
+  try {
+    const url = new URL(configured);
+    return url.hostname.toLowerCase() === host ? configured : `${origin}${url.pathname}`;
+  } catch {
+    return configured;
+  }
+}
+
+const pageHost = (globalThis.location?.hostname ?? '').toLowerCase();
+const pageOrigin = globalThis.location?.origin ?? '';
+
 export const BLOCKS = {
-  /** e.g. https://blocksapi.slsblx.com — must be same-site with the app domain. */
-  apiUrl: trimSlash(import.meta.env.VITE_BLOCKS_API_URL ?? ''),
+  /**
+   * The Blocks API for the domain this page is served from (see resolveApiUrl): the
+   * configured VITE_BLOCKS_API_URL on its own domain, `<label>.<cookie domain>` on a custom one.
+   */
+  apiUrl: resolveApiUrl(
+    trimSlash(import.meta.env.VITE_BLOCKS_API_URL ?? ''),
+    pageHost,
+    (import.meta.env.VITE_BLOCKS_CUSTOM_DOMAIN_API_LABEL ?? '').trim() || 'blocksapi',
+  ),
   /** Project tenant id, sent as `x-blocks-key` on every Blocks call. */
   projectKey: import.meta.env.VITE_BLOCKS_PROJECT_KEY ?? '',
   /** OIDC clientId of the project's blocks-oidc identity provider. */
   oidcClientId: import.meta.env.VITE_BLOCKS_OIDC_CLIENT_ID ?? '',
-  /** Must match a registered redirectUri byte-for-byte. */
-  redirectUri: import.meta.env.VITE_BLOCKS_REDIRECT_URI ?? '',
+  /** Must match a registered redirectUri byte-for-byte; follows the page's origin on a custom domain. */
+  redirectUri: resolveRedirectUri(import.meta.env.VITE_BLOCKS_REDIRECT_URI ?? '', pageOrigin, pageHost),
   /**
    * Offer "Continue with SELISE Blocks" (the hosted login page) alongside the
    * embedded password form and the social buttons. On by default; set
