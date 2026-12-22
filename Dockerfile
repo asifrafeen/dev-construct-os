@@ -50,7 +50,7 @@ ARG VITE_BLOCKS_NOTIFY_METHODS
 ARG VITE_BLOCKS_HEARTBEAT_ID
 ARG VITE_BLOCKS_HEARTBEAT_INTERVAL
 ARG VITE_BLOCKS_MONITOR_PATH
-# Which UI each host shows, `host=site` pairs (sites: construct, sig). Optional: hive.* and
+# Which UI each host shows, `host=site` pairs (sites: construct, hive, sig). Optional: hive.* and
 # sig.* already pick their UI by their first label - see src/sites/site.ts.
 ARG VITE_SITE_BY_HOST
 

@@ -4,28 +4,30 @@
  * One build serves every domain the repo is deployed to (Blocks Release deploys the same
  * image to the default *.slsblx.com host and to each custom domain), so the UI is picked
  * at startup from the page's hostname, not at build time. Everything below the UI — the
- * Blocks API clients, the session, features/* — is shared, so both UIs talk to the same
+ * Blocks API clients, the session, features/* — is shared, so every UI talks to the same
  * project with the same users.
  */
 
-export const SITES = ['construct', 'sig'] as const;
+export const SITES = ['construct', 'hive', 'sig'] as const;
 export type SiteId = (typeof SITES)[number];
 
-/** Today's Construct OS UI: the default domain, localhost and anything not mapped below. */
+/** The Construct OS UI: the default domain, localhost and anything not mapped below. */
 export const DEFAULT_SITE: SiteId = 'construct';
 
 /** Shown in the tab title and wherever a page names the app. */
 export const SITE_NAMES: Record<SiteId, string> = {
   construct: 'Construct OS',
+  hive: 'Hive',
   sig: 'Sig',
 };
 
 /**
  * First hostname label → UI, so `hive.<any domain>` and `sig.<any domain>` work without
- * build configuration. hive keeps today's Construct OS UI.
+ * build configuration. Hive is Construct OS's screens in its own colour grade
+ * (src/sites/hive); Sig is a UI of its own (src/sites/sig).
  */
 const SITE_BY_LABEL: Readonly<Record<string, SiteId>> = {
-  hive: 'construct',
+  hive: 'hive',
   sig: 'sig',
 };
 

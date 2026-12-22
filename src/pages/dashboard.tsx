@@ -118,7 +118,7 @@ export function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#123c50] via-[#176878] to-[#2b777a] p-7 text-white shadow-lg shadow-[#123c50]/15 sm:p-9">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-deep via-brand to-brand-soft p-7 text-white shadow-lg shadow-brand-deep/15 sm:p-9">
         <div aria-hidden className="absolute -right-12 -top-24 h-64 w-64 rounded-full border border-white/15" />
         <div aria-hidden className="absolute -right-4 -top-16 h-64 w-64 rounded-full border border-white/15" />
         <div className="relative">

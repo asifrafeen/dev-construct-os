@@ -7,7 +7,7 @@ import { I18nProvider } from '@/features/localization/i18n';
 
 const queryClient = createQueryClient();
 
-/** The Construct OS UI: the default domain, hive.* and local development. */
+/** The Construct OS UI: the default domain and local development, and (recoloured) Hive. */
 export default function App() {
   return (
     <QueryClientProvider client={queryClient}>

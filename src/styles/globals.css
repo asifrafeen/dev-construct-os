@@ -22,6 +22,29 @@
     --input: 170 18% 87%;
     --ring: 184 66% 28%;
     --radius: 0.75rem;
+
+    /*
+     * Brand colours of the sign-in page and the dashboard hero, as RGB channels so Tailwind
+     * can apply opacity (`bg-brand/20`). Fixed across light and dark: those screens choose
+     * the light or night token themselves. A site theme (src/sites/<site>/*.css) overrides
+     * them to recolour Construct OS without touching its markup.
+     */
+    --brand-deep: 18 60 80;
+    --brand: 23 104 120;
+    --brand-soft: 43 119 122;
+    --brand-strong: 18 86 99;
+    --brand-tint: 122 199 191;
+    --brand-glow-a: 168 216 201;
+    --brand-glow-b: 185 216 233;
+    --brand-line: 214 228 225;
+    --brand-field: 248 251 250;
+    --brand-canvas-a: 241 248 245;
+    --brand-canvas-b: 248 250 249;
+    --brand-canvas-c: 233 240 243;
+    --brand-night-a: 13 32 39;
+    --brand-night-b: 17 27 32;
+    --brand-night-c: 21 40 50;
+    --brand-night-card: 20 35 43;
   }
 
   .dark {

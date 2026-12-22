@@ -156,12 +156,13 @@ src/
   pages/               One screen per area (see Routes)
   layout/app-shell.tsx Grouped sidebar, org + language switchers, bell, inspector
   sites/
-    site.ts            Host → UI rule (hive.* / default → Construct OS, sig.* → Sig)
+    site.ts            Host → UI rule (hive.* → Hive, sig.* → Sig, anything else → Construct OS)
     current.ts         The UI this page shows, decided once at startup
+    hive/              The Hive UI: Construct OS's screens in Hive's colour grade (hive.css)
     sig/               The Sig UI: theme, landing/sign-in page, top-bar shell, its pages
 ```
 
-## One build, two UIs
+## One build, three UIs
 
 The repo deploys one image to every domain on it, and the hostname picks the UI when the page
 loads (`src/main.tsx`):
@@ -169,22 +170,27 @@ loads (`src/main.tsx`):
 | Host | UI |
 |---|---|
 | `sig.<domain>` | **Sig** — its own landing/sign-in page, top-bar shell, Home and Profile |
-| `hive.<domain>`, the default `*.slsblx.com` host, localhost | **Construct OS** — everything above |
+| `hive.<domain>` | **Hive** — Construct OS's screens, named Hive, in honey/bronze/espresso |
+| the default `*.slsblx.com` host, localhost | **Construct OS** — everything above, in teal |
 
-- Each UI is a separate chunk, so a domain downloads only its own UI. Sig's colours live in
-  `src/sites/sig/sig.css`, keyed on `<html data-site="sig">`.
-- Both UIs share everything below the screens: the API clients, the session and `features/*`.
+- Each UI is a separate chunk, so a domain downloads only its own UI. A UI's colours live in
+  `src/sites/<site>/<site>.css`, keyed on `<html data-site="<site>">`.
+- Hive recolours Construct OS through the theme tokens: the shadcn ones (`--primary`, …) and
+  the `--brand-*` ones the sign-in page and the dashboard hero use (`globals.css` holds
+  Construct OS's values, `tailwind.config.js` exposes them as `brand-*` classes). New
+  Construct OS screens should use those tokens rather than hex values, or Hive stays teal there.
+- All UIs share everything below the screens: the API clients, the session and `features/*`.
   Sign-in behaviour lives in `features/auth/use-sign-in.ts`; each UI draws its own page.
-- Both domains are the **same project**: the same users and roles, and the session cookie on
-  `blocksapi.<cookie domain>` is shared, so signing in on one signs you in on the other.
+- All domains are the **same project**: the same users and roles, and the session cookie on
+  `blocksapi.<cookie domain>` is shared, so signing in on one signs you in on the others.
 - Sig keeps the account routes (`/callback`, `/login/callback`, `/signup`, `/activate`,
   `/invitation`, `/forgot-password`, `/reset-password`) because IAM and the identity
   providers link to them; those screens are shared and take Sig's theme.
 - Adding a Sig page: a route in `src/sites/sig/routes.tsx` and an entry in `SIG_NAV`
   (`src/sites/sig/shell.tsx`).
 - Another host: map it with `VITE_SITE_BY_HOST=host=site,…` in the repo's Release secrets.
-- Locally, `npm run dev` previews Sig with `?site=sig` (and back with `?site=construct`);
-  deployed builds ignore the parameter.
+- Locally, `npm run dev` previews a UI with `?site=hive` or `?site=sig` (and back with
+  `?site=construct`); deployed builds ignore the parameter.
 
 Per custom domain, outside this repo: a verified domain in Blocks OS ticked on the repo in
 Release, `VITE_BLOCKS_CUSTOM_DOMAIN_API_LABEL=blocksapi` in the prod secret set, and — for the

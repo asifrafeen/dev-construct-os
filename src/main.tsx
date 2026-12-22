@@ -17,6 +17,7 @@ document.title = CURRENT_SITE_NAME;
 /** Each UI is its own chunk, so a domain downloads only the UI it shows. */
 const UIS: Record<SiteId, () => Promise<{ default: ComponentType }>> = {
   construct: () => import('./App'),
+  hive: () => import('./sites/hive/app'),
   sig: () => import('./sites/sig/app'),
 };
 

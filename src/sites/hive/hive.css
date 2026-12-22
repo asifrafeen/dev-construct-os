@@ -1,0 +1,64 @@
+/*
+ * The Hive colour grade: Construct OS's screens in honey, bronze and espresso instead of
+ * teal. main.tsx sets data-site="hive" on <html> before the first paint, and this file loads
+ * only with the Hive UI. The selectors out-rank globals.css's :root and .dark, so every
+ * token-based colour follows, including the brand-* tokens the sign-in page and the
+ * dashboard hero draw with.
+ */
+
+:root[data-site='hive'] {
+  --background: 40 45% 97%;
+  --foreground: 24 32% 13%;
+  --card: 0 0% 100%;
+  --card-foreground: 24 32% 13%;
+  --primary: 28 82% 38%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 38 52% 89%;
+  --secondary-foreground: 24 32% 13%;
+  --muted: 38 36% 93%;
+  --muted-foreground: 26 16% 40%;
+  --accent: 40 72% 91%;
+  --accent-foreground: 24 32% 13%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 35 32% 86%;
+  --input: 35 32% 86%;
+  --ring: 28 82% 38%;
+
+  --brand-deep: 59 31 14;
+  --brand: 176 92 17;
+  --brand-soft: 160 88 24;
+  --brand-strong: 143 74 13;
+  --brand-tint: 245 194 107;
+  --brand-glow-a: 246 215 154;
+  --brand-glow-b: 243 196 160;
+  --brand-line: 234 217 195;
+  --brand-field: 253 249 243;
+  --brand-canvas-a: 251 244 232;
+  --brand-canvas-b: 252 250 246;
+  --brand-canvas-c: 246 236 224;
+  --brand-night-a: 36 21 9;
+  --brand-night-b: 26 19 13;
+  --brand-night-c: 44 28 16;
+  --brand-night-card: 42 27 16;
+}
+
+:root[data-site='hive'].dark {
+  --background: 24 26% 7%;
+  --foreground: 38 40% 94%;
+  --card: 24 22% 10%;
+  --card-foreground: 38 40% 94%;
+  --primary: 38 92% 58%;
+  --primary-foreground: 24 32% 8%;
+  --secondary: 28 26% 20%;
+  --secondary-foreground: 38 40% 94%;
+  --muted: 26 20% 15%;
+  --muted-foreground: 35 16% 65%;
+  --accent: 30 30% 18%;
+  --accent-foreground: 38 40% 94%;
+  --destructive: 0 63% 51%;
+  --destructive-foreground: 210 40% 96%;
+  --border: 28 20% 22%;
+  --input: 28 20% 22%;
+  --ring: 38 92% 58%;
+}

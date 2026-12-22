@@ -62,7 +62,7 @@ export function ProviderButton({
       type="button"
       variant="outline"
       className={cn(
-        'h-11 w-full rounded-xl border-[#d6e4e1] bg-white/70 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10',
+        'h-11 w-full rounded-xl border-brand-line bg-white/70 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10',
         className,
       )}
       disabled={disabled}

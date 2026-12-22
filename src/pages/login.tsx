@@ -20,11 +20,12 @@ import { HOSTED, mfaDestination, useSignIn } from '@/features/auth/use-sign-in';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/misc';
 import { ThemeToggle } from '@/components/theme-toggle';
+import { CURRENT_SITE_NAME } from '@/sites/current';
 
 /**
- * The Construct OS sign-in page. What it does — which methods show, the password and
- * MFA steps, the social and hosted hand-offs — lives in features/auth/use-sign-in.ts;
- * this file is only how Construct OS draws it.
+ * The Construct OS sign-in page, also Hive's (in Hive's colours, via the brand-* tokens).
+ * What it does — which methods show, the password and MFA steps, the social and hosted
+ * hand-offs — lives in features/auth/use-sign-in.ts; this file is only how it is drawn.
  */
 
 const HIGHLIGHTS = [
@@ -120,7 +121,7 @@ function OtherSignInOptions({
         <Button
           type="button"
           variant="outline"
-          className={`h-11 w-full rounded-xl border-[#d6e4e1] bg-white/70 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10 ${providers.length > 0 ? 'mt-2' : 'mt-4'}`}
+          className={`h-11 w-full rounded-xl border-brand-line bg-white/70 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10 ${providers.length > 0 ? 'mt-2' : 'mt-4'}`}
           disabled={disabled}
           onClick={onHostedLogin}
         >
@@ -214,7 +215,7 @@ export function LoginPage() {
   return (
     <div className="grid min-h-screen lg:grid-cols-[1.1fr_1fr]">
       {/* ── Brand panel (large screens only) ───────────────────────────── */}
-      <aside className="relative hidden overflow-hidden bg-gradient-to-br from-[#123c50] via-[#176878] to-[#2b777a] p-12 text-white lg:flex lg:flex-col lg:justify-between">
+      <aside className="relative hidden overflow-hidden bg-gradient-to-br from-brand-deep via-brand to-brand-soft p-12 text-white lg:flex lg:flex-col lg:justify-between">
         <div aria-hidden className="absolute inset-0 opacity-[0.12]" style={DOT_GRID} />
         <div
           aria-hidden
@@ -229,7 +230,7 @@ export function LoginPage() {
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/25">
             <Blocks className="h-5 w-5" />
           </span>
-          <span className="text-lg font-semibold tracking-tight">Construct OS</span>
+          <span className="text-lg font-semibold tracking-tight">{CURRENT_SITE_NAME}</span>
         </div>
 
         <div className="relative max-w-md space-y-10">
@@ -267,20 +268,20 @@ export function LoginPage() {
       </aside>
 
       {/* ── Sign-in panel ──────────────────────────────────────────────── */}
-      <main className="relative flex flex-col justify-center overflow-hidden bg-gradient-to-br from-[#f1f8f5] via-[#f8faf9] to-[#e9f0f3] px-5 py-16 dark:from-[#0d2027] dark:via-[#111b20] dark:to-[#152832] sm:px-10">
-        <div aria-hidden className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#a8d8c9]/35 blur-3xl dark:bg-[#176878]/20" />
-        <div aria-hidden className="absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-[#b9d8e9]/35 blur-3xl dark:bg-[#2b777a]/15" />
+      <main className="relative flex flex-col justify-center overflow-hidden bg-gradient-to-br from-brand-canvas-a via-brand-canvas-b to-brand-canvas-c px-5 py-16 dark:from-brand-night-a dark:via-brand-night-b dark:to-brand-night-c sm:px-10">
+        <div aria-hidden className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-glow-a/35 blur-3xl dark:bg-brand/20" />
+        <div aria-hidden className="absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-brand-glow-b/35 blur-3xl dark:bg-brand-soft/15" />
         <div className="absolute right-5 top-5 rounded-full border border-white/70 bg-white/75 shadow-sm dark:border-white/10 dark:bg-white/5">
           <ThemeToggle />
         </div>
 
-        <div className="relative mx-auto w-full max-w-md rounded-[2rem] border border-white/80 bg-white/90 p-7 shadow-[0_30px_80px_-40px_rgba(18,60,80,0.38)] backdrop-blur-sm duration-500 animate-in fade-in slide-in-from-bottom-2 dark:border-white/10 dark:bg-[#14232b]/90 sm:p-10">
+        <div className="relative mx-auto w-full max-w-md rounded-[2rem] border border-white/80 bg-white/90 p-7 shadow-[0_30px_80px_-40px_rgb(var(--brand-deep)/0.38)] backdrop-blur-sm duration-500 animate-in fade-in slide-in-from-bottom-2 dark:border-white/10 dark:bg-brand-night-card/90 sm:p-10">
           {/* The brand panel is hidden below lg, so the mark repeats here. */}
           <div className="mb-8 flex items-center gap-3 lg:hidden">
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
               <Blocks className="h-5 w-5 text-primary" />
             </span>
-            <span className="text-lg font-semibold tracking-tight">Construct OS</span>
+            <span className="text-lg font-semibold tracking-tight">{CURRENT_SITE_NAME}</span>
           </div>
 
           {challenge ? (
@@ -317,7 +318,7 @@ export function LoginPage() {
                     autoFocus
                     required
                     placeholder="123456"
-                    className="h-12 rounded-xl border-[#d6e4e1] bg-[#f8fbfa] text-center text-lg tracking-[0.4em] dark:border-white/10 dark:bg-white/5"
+                    className="h-12 rounded-xl border-brand-line bg-brand-field text-center text-lg tracking-[0.4em] dark:border-white/10 dark:bg-white/5"
                     value={mfaCode}
                     onChange={(e) => setMfaCode(e.target.value.replaceAll(/\s/g, ''))}
                     disabled={busy || resending}
@@ -327,7 +328,7 @@ export function LoginPage() {
                 <Button
                   type="submit"
                   size="lg"
-                  className="group h-12 w-full rounded-xl bg-[#176878] text-white shadow-lg shadow-[#176878]/20 hover:bg-[#125663]"
+                  className="group h-12 w-full rounded-xl bg-brand text-white shadow-lg shadow-brand/20 hover:bg-brand-strong"
                   disabled={busy || resending || mfaCode.trim().length === 0}
                 >
                   <SubmitLabel busy={busy} busyText="Verifying…" idleText="Verify and sign in" />
@@ -379,11 +380,11 @@ export function LoginPage() {
             <>
             <div className="space-y-3">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-                Construct OS / Sign in
+                {CURRENT_SITE_NAME} / Sign in
               </p>
               <h2 className="text-3xl font-semibold leading-tight tracking-tight">
                 Welcome back.
-                <span className="block font-serif font-normal italic text-[#176878] dark:text-[#7ac7bf]">
+                <span className="block font-serif font-normal italic text-brand dark:text-brand-tint">
                   Let&apos;s get to work.
                 </span>
               </h2>
@@ -427,7 +428,7 @@ export function LoginPage() {
                   autoComplete="username"
                   required
                   placeholder="you@company.com"
-                  className="h-12 rounded-xl border-[#d6e4e1] bg-[#f8fbfa] px-4 dark:border-white/10 dark:bg-white/5"
+                  className="h-12 rounded-xl border-brand-line bg-brand-field px-4 dark:border-white/10 dark:bg-white/5"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   disabled={busy || blocked}
@@ -452,7 +453,7 @@ export function LoginPage() {
                   autoComplete="current-password"
                   required
                   placeholder="••••••••"
-                  className="h-12 rounded-xl border-[#d6e4e1] bg-[#f8fbfa] px-4 dark:border-white/10 dark:bg-white/5"
+                  className="h-12 rounded-xl border-brand-line bg-brand-field px-4 dark:border-white/10 dark:bg-white/5"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   disabled={busy || blocked}
@@ -464,7 +465,7 @@ export function LoginPage() {
               <Button
                 type="submit"
                 size="lg"
-                className="group h-12 w-full rounded-xl bg-[#176878] text-white shadow-lg shadow-[#176878]/20 hover:bg-[#125663]"
+                className="group h-12 w-full rounded-xl bg-brand text-white shadow-lg shadow-brand/20 hover:bg-brand-strong"
                 disabled={busy || blocked || !!pendingProvider || captcha.blocking}
               >
                 <SubmitLabel busy={busy} busyText="Signing in…" idleText="Sign in" />

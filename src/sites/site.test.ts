@@ -6,8 +6,8 @@ describe('resolveSite', () => {
     expect(resolveSite('sig.asifrafeen.online')).toBe('sig');
   });
 
-  it('keeps the Construct OS UI on a hive.* host', () => {
-    expect(resolveSite('hive.asifrafeen.online')).toBe('construct');
+  it('shows the Hive UI on a hive.* host', () => {
+    expect(resolveSite('hive.asifrafeen.online')).toBe('hive');
   });
 
   it.each([
@@ -39,7 +39,7 @@ describe('resolveSite', () => {
     const map = parseSiteMap('sig.asifrafeen.online=construct,portal.example.com=sig');
     expect(resolveSite('sig.asifrafeen.online', map)).toBe('construct');
     expect(resolveSite('portal.example.com', map)).toBe('sig');
-    expect(resolveSite('hive.asifrafeen.online', map)).toBe('construct');
+    expect(resolveSite('hive.asifrafeen.online', map)).toBe('hive');
   });
 });
 
@@ -71,7 +71,13 @@ describe('site ids', () => {
 
   it('recognises only known ids', () => {
     expect(isSiteId('sig')).toBe(true);
+    expect(isSiteId('hive')).toBe(true);
     expect(isSiteId('construct')).toBe(true);
-    expect(isSiteId('hive')).toBe(false);
+    expect(isSiteId('honey')).toBe(false);
+    expect(isSiteId('')).toBe(false);
+  });
+
+  it('gives each site its own name', () => {
+    expect(new Set(SITES.map((site) => SITE_NAMES[site])).size).toBe(SITES.length);
   });
 });

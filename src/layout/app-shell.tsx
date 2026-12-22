@@ -46,6 +46,7 @@ import { useHeartbeatLoop } from '@/features/monitor/api';
 import { useApiLog } from '@/state/api-log';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/theme-toggle';
+import { CURRENT_SITE_NAME } from '@/sites/current';
 
 interface NavItem {
   to: string;
@@ -261,7 +262,7 @@ export function AppShell() {
       <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
         <Blocks className="h-5 w-5" />
       </span>
-      <span className="font-semibold tracking-tight">Construct OS</span>
+      <span className="font-semibold tracking-tight">{CURRENT_SITE_NAME}</span>
     </div>
   );
 
