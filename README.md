@@ -155,7 +155,40 @@ src/
     playground/        Request presets for every service
   pages/               One screen per area (see Routes)
   layout/app-shell.tsx Grouped sidebar, org + language switchers, bell, inspector
+  sites/
+    site.ts            Host → UI rule (hive.* / default → Construct OS, sig.* → Sig)
+    current.ts         The UI this page shows, decided once at startup
+    sig/               The Sig UI: theme, landing/sign-in page, top-bar shell, its pages
 ```
+
+## One build, two UIs
+
+The repo deploys one image to every domain on it, and the hostname picks the UI when the page
+loads (`src/main.tsx`):
+
+| Host | UI |
+|---|---|
+| `sig.<domain>` | **Sig** — its own landing/sign-in page, top-bar shell, Home and Profile |
+| `hive.<domain>`, the default `*.slsblx.com` host, localhost | **Construct OS** — everything above |
+
+- Each UI is a separate chunk, so a domain downloads only its own UI. Sig's colours live in
+  `src/sites/sig/sig.css`, keyed on `<html data-site="sig">`.
+- Both UIs share everything below the screens: the API clients, the session and `features/*`.
+  Sign-in behaviour lives in `features/auth/use-sign-in.ts`; each UI draws its own page.
+- Both domains are the **same project**: the same users and roles, and the session cookie on
+  `blocksapi.<cookie domain>` is shared, so signing in on one signs you in on the other.
+- Sig keeps the account routes (`/callback`, `/login/callback`, `/signup`, `/activate`,
+  `/invitation`, `/forgot-password`, `/reset-password`) because IAM and the identity
+  providers link to them; those screens are shared and take Sig's theme.
+- Adding a Sig page: a route in `src/sites/sig/routes.tsx` and an entry in `SIG_NAV`
+  (`src/sites/sig/shell.tsx`).
+- Another host: map it with `VITE_SITE_BY_HOST=host=site,…` in the repo's Release secrets.
+- Locally, `npm run dev` previews Sig with `?site=sig` (and back with `?site=construct`);
+  deployed builds ignore the parameter.
+
+Per custom domain, outside this repo: a verified domain in Blocks OS ticked on the repo in
+Release, `VITE_BLOCKS_CUSTOM_DOMAIN_API_LABEL=blocksapi` in the prod secret set, and — for the
+hosted login — `https://<host>/login/callback` registered on the OIDC client.
 
 ## Routes
 

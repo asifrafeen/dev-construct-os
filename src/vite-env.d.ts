@@ -21,6 +21,11 @@ interface ImportMetaEnv {
   readonly VITE_BLOCKS_HEARTBEAT_INTERVAL?: string;
   /** Gateway path of the Monitor service. Default `/monitor/v4`. */
   readonly VITE_BLOCKS_MONITOR_PATH?: string;
+  /**
+   * Exact host → UI pairs, `host=site` separated by commas (sites: construct, sig). Only
+   * needed for a host whose first label doesn't already pick its UI — see src/sites/site.ts.
+   */
+  readonly VITE_SITE_BY_HOST?: string;
   readonly VITE_DEV_DOMAIN?: string;
   readonly VITE_DEV_PORT?: string;
 }

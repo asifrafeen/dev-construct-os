@@ -1,0 +1,63 @@
+/*
+ * The Sig theme. main.tsx sets data-site="sig" on <html> before the first paint, and this
+ * file loads only with the Sig UI, so Construct OS never downloads it. The selectors out-rank
+ * globals.css's :root and .dark, which keeps every shared component (buttons, inputs, the
+ * sign-up and recovery screens) in Sig's colours on a sig.* domain.
+ */
+
+:root[data-site='sig'] {
+  --background: 36 33% 98%;
+  --foreground: 252 36% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 252 36% 11%;
+  --primary: 252 83% 57%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 252 40% 95%;
+  --secondary-foreground: 252 36% 11%;
+  --muted: 40 24% 94%;
+  --muted-foreground: 252 10% 40%;
+  --accent: 36 100% 93%;
+  --accent-foreground: 252 36% 11%;
+  --destructive: 350 75% 50%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 252 14% 88%;
+  --input: 252 14% 85%;
+  --ring: 252 83% 57%;
+  --radius: 0.375rem;
+}
+
+:root[data-site='sig'].dark {
+  --background: 252 32% 6%;
+  --foreground: 40 30% 96%;
+  --card: 252 28% 9%;
+  --card-foreground: 40 30% 96%;
+  --primary: 252 92% 72%;
+  --primary-foreground: 252 32% 8%;
+  --secondary: 252 22% 17%;
+  --secondary-foreground: 40 30% 96%;
+  --muted: 252 22% 13%;
+  --muted-foreground: 252 12% 66%;
+  --accent: 36 45% 16%;
+  --accent-foreground: 40 30% 96%;
+  --destructive: 350 70% 58%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 252 20% 19%;
+  --input: 252 20% 22%;
+  --ring: 252 92% 72%;
+}
+
+:root[data-site='sig'] body {
+  font-family:
+    ui-rounded, 'SF Pro Rounded', 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system,
+    Roboto, Helvetica, Arial, sans-serif;
+  letter-spacing: -0.005em;
+}
+
+/* A faint drafting grid behind the landing page and the signed-in canvas. */
+.sig-grid {
+  background-image:
+    linear-gradient(hsl(var(--foreground) / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--foreground) / 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at top, black 30%, transparent 75%);
+}

@@ -1,6 +1,7 @@
 import type { ReactElement } from 'react';
 import type { SsoProvider } from './embedded';
 import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
 /**
  * Provider marks as inline SVG. The brand glyphs are drawn rather than loaded so
@@ -44,12 +45,15 @@ export function ProviderButton({
   busy,
   compact,
   onSelect,
+  className,
 }: Readonly<{
   provider: SsoProvider;
   disabled?: boolean;
   busy?: boolean;
   compact?: boolean;
   onSelect: (provider: SsoProvider) => void;
+  /** Merged over the default look, so a UI can restyle the button to its own theme. */
+  className?: string;
 }>) {
   const mark = MARKS[provider.provider];
 
@@ -57,7 +61,10 @@ export function ProviderButton({
     <Button
       type="button"
       variant="outline"
-      className="h-11 w-full rounded-xl border-[#d6e4e1] bg-white/70 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10"
+      className={cn(
+        'h-11 w-full rounded-xl border-[#d6e4e1] bg-white/70 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10',
+        className,
+      )}
       disabled={disabled}
       onClick={() => onSelect(provider)}
     >

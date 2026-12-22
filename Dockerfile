@@ -50,6 +50,9 @@ ARG VITE_BLOCKS_NOTIFY_METHODS
 ARG VITE_BLOCKS_HEARTBEAT_ID
 ARG VITE_BLOCKS_HEARTBEAT_INTERVAL
 ARG VITE_BLOCKS_MONITOR_PATH
+# Which UI each host shows, `host=site` pairs (sites: construct, sig). Optional: hive.* and
+# sig.* already pick their UI by their first label - see src/sites/site.ts.
+ARG VITE_SITE_BY_HOST
 
 ENV VITE_BLOCKS_API_URL=${VITE_BLOCKS_API_URL}
 ENV VITE_BLOCKS_PROJECT_KEY=${VITE_BLOCKS_PROJECT_KEY}
@@ -67,6 +70,7 @@ ENV VITE_BLOCKS_NOTIFY_METHODS=${VITE_BLOCKS_NOTIFY_METHODS}
 ENV VITE_BLOCKS_HEARTBEAT_ID=${VITE_BLOCKS_HEARTBEAT_ID}
 ENV VITE_BLOCKS_HEARTBEAT_INTERVAL=${VITE_BLOCKS_HEARTBEAT_INTERVAL}
 ENV VITE_BLOCKS_MONITOR_PATH=${VITE_BLOCKS_MONITOR_PATH}
+ENV VITE_SITE_BY_HOST=${VITE_SITE_BY_HOST}
 
 # Release maps the branch to ci_build (dev, test, stg, iat, uat, prodshadow, preprod,
 # prod) — package.json has a build:<env> script for each, so no branch breaks the build.

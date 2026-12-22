@@ -13,6 +13,7 @@ import { authErrorMessage } from '@/features/auth/errors';
 import { ME_KEY } from '@/features/users/hooks';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/misc';
+import { CURRENT_SITE_NAME } from '@/sites/current';
 
 /**
  * Where Google/Microsoft return the browser in the embedded flow. This path is
@@ -78,7 +79,7 @@ export function SocialCallbackPage() {
             <h1 className="text-xl font-semibold tracking-tight">Create your account</h1>
             <p className="text-sm leading-relaxed text-muted-foreground">
               You signed in as <span className="font-medium text-foreground">{newEmail}</span>, which
-              doesn&rsquo;t have a Construct OS account yet.
+              doesn&rsquo;t have a {CURRENT_SITE_NAME} account yet.
             </p>
           </div>
 
